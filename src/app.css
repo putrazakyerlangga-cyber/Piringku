@@ -1,0 +1,38 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'DM Sans Variable', system-ui, sans-serif;
+  --color-brand: #203ea7;
+  --color-plate: #2144bd;
+  --color-ink: #132147;
+  --color-muted: #526383;
+  --color-canvas: #e5ecf4;
+  --color-outline: #aabed9;
+  --color-skeleton: #d1dcea;
+  --color-skeleton-muted: #dee7f1;
+  --color-sun: #ffc539;
+  --color-easy: #d5eedb;
+  --color-easy-text: #185133;
+  --color-medium: #ffe5a5;
+  --color-medium-text: #634410;
+}
+
+@layer base {
+  body {
+    @apply min-w-0 bg-canvas font-sans text-ink antialiased;
+  }
+
+  :where(a, button, input, select):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  button:not(:disabled), select {
+    cursor: pointer;
+  }
+}
+
+@utility page-wrap {
+  width: min(100% - clamp(2rem, 10vw, 7.5rem), 73.5rem);
+  margin-inline: auto;
+}
