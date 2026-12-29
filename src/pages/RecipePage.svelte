@@ -41,8 +41,16 @@
     const controller = new AbortController();
     const { signal } = controller;
     const load = key === 'index' ? getRecipeIndex(signal) : getRecipePage(key, signal);
+    const minimumLoadingTime = new Promise((resolve) => {
+      const timer = setTimeout(resolve, 5_000);
+      signal.addEventListener('abort', () => {
+        clearTimeout(timer);
+        resolve();
+      }, { once: true });
+    });
 
-    load.then((data) => {
+    load.then(async (data) => {
+      await minimumLoadingTime;
       if (signal.aborted) return;
       pages.set(key, data);
       request = { key, data };
